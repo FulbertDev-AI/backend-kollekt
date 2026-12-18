@@ -1,0 +1,521 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// ENUMERATIONS
+// ==========================================
+
+enum PlatformRole {
+  SUPER_ADMIN
+  SUPPORT
+}
+
+enum InstitutionStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  REJECTED
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum AgentStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum SaverStatus {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+}
+
+enum ProductCategory {
+  DAILY
+  WEEKLY
+  MONTHLY
+  FREE
+}
+
+enum CollectionFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  FLEXIBLE
+}
+
+enum ProductStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum AccountStatus {
+  ACTIVE
+  INACTIVE
+  CLOSED
+  BLOCKED
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAWAL
+}
+
+enum TransactionStatus {
+  CONFIRMED
+  REJECTED
+}
+
+enum NotificationType {
+  TRANSACTION
+  ACCOUNT
+  SYSTEM
+  GENERAL
+}
+
+enum NotificationChannel {
+  IN_APP
+  SMS
+  EMAIL
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  READ
+}
+
+enum RegistrationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// ==========================================
+// 1. AUTHENTIFICATION ET UTILISATEURS
+// ==========================================
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  email        String       @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  platformRole PlatformRole?
+  status       UserStatus   @default(ACTIVE)
+  failedLoginAttempts Int @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+
+  memberships  InstitutionUser[]
+  agents       Agent[]
+  saverProfile Epargnant?
+  notifications Notification[]
+  auditLogs    JournalAudit[]
+  decidedRegistrations DemandeInscription[]
+  sessions Session[]
+  authenticationAttempts AuthenticationAttempt[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@map("users")
+}
+
+model Session {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @db.Uuid
+  institutionId String?   @db.Uuid
+  tokenHash     String    @unique
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  ipAddress     String?
+  userAgent     String?
+  lastUsedAt    DateTime?
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  institution Institution? @relation(fields: [institutionId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, revokedAt, expiresAt])
+  @@index([institutionId, revokedAt])
+  @@map("sessions")
+}
+
+model AuthenticationAttempt {
+  id                   String   @id @default(uuid()) @db.Uuid
+  institutionId        String?  @db.Uuid
+  userId               String?  @db.Uuid
+  identifierFingerprint String
+  success              Boolean
+  ipAddress            String?
+  userAgent            String?
+
+  institution Institution? @relation(fields: [institutionId], references: [id])
+  user        User?        @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([institutionId, createdAt])
+  @@index([identifierFingerprint, createdAt])
+  @@map("authentication_attempts")
+}
+
+model Role {
+  id            String @id @default(uuid()) @db.Uuid
+  institutionId String @db.Uuid
+  name          String
+  code          String
+  description   String?
+
+  institution Institution       @relation(fields: [institutionId], references: [id])
+  memberships InstitutionUser[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([institutionId, code])
+  @@index([institutionId])
+  @@map("roles")
+}
+
+model InstitutionUser {
+  id            String @id @default(uuid()) @db.Uuid
+  userId        String @db.Uuid
+  institutionId String @db.Uuid
+  roleId        String @db.Uuid
+
+  user        User        @relation(fields: [userId], references: [id])
+  institution Institution @relation(fields: [institutionId], references: [id])
+  role        Role        @relation(fields: [roleId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, institutionId])
+  @@index([institutionId])
+  @@index([roleId])
+  @@map("institution_users")
+}
+
+// ==========================================
+// 2. GESTION DES INSTITUTIONS
+// ==========================================
+
+model DemandeInscription {
+  id                 String             @id @default(uuid()) @db.Uuid
+  denomination       String
+  sigle              String?
+  adresse            String
+  ville              String
+  pays               String?
+  emailContact       String
+  telephoneContact   String
+  nomResponsable     String
+  fonctionResponsable String?
+  siteWeb            String?
+  message            String?
+  statut             RegistrationStatus @default(PENDING)
+  dateDecision       DateTime?
+  motifRejet         String?
+  decidedByUserId    String?            @db.Uuid
+
+  institution Institution?
+  decidedBy   User? @relation(fields: [decidedByUserId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([statut])
+  @@map("demandes_inscription")
+}
+
+model Institution {
+  id                  String            @id @default(uuid()) @db.Uuid
+  demandeInscriptionId String?          @unique @db.Uuid
+  name                String
+  slug                String            @unique
+  email               String            @unique
+  phone               String?
+  address             String?
+  city                String?
+  logoUrl             String?
+  primaryColor        String?           @default("#1F7A63")
+  status              InstitutionStatus @default(PENDING)
+
+  demandeInscription DemandeInscription? @relation(fields: [demandeInscriptionId], references: [id])
+  agencies            Agence[]
+  roles               Role[]
+  memberships         InstitutionUser[]
+  agents              Agent[]
+  savers              Epargnant[]
+  products            ProduitEpargne[]
+  savingsAccounts     CompteEpargne[]
+  collectionDays      JourCollecte[]
+  transactions        Transaction[]
+  notifications       Notification[]
+  auditLogs           JournalAudit[]
+  sessions            Session[]
+  authenticationAttempts AuthenticationAttempt[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@map("institutions")
+}
+
+model Agence {
+  id            String  @id @default(uuid()) @db.Uuid
+  institutionId String  @db.Uuid
+  name          String
+  code          String
+  address       String?
+  city          String?
+  phone         String?
+  isActive      Boolean @default(true)
+
+  institution Institution @relation(fields: [institutionId], references: [id])
+  agents      Agent[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([institutionId, code])
+  @@index([institutionId])
+  @@map("agences")
+}
+
+// ==========================================
+// 3. AGENTS ET EPARGNANTS
+// ==========================================
+
+model Agent {
+  id            String      @id @default(uuid()) @db.Uuid
+  institutionId String      @db.Uuid
+  userId        String      @db.Uuid
+  agenceId      String?     @db.Uuid
+  matricule     String
+  address       String?
+  status        AgentStatus @default(ACTIVE)
+
+  institution Institution @relation(fields: [institutionId], references: [id])
+  user        User        @relation(fields: [userId], references: [id])
+  agence      Agence?     @relation(fields: [agenceId], references: [id])
+
+  transactions Transaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([institutionId, matricule])
+  @@unique([institutionId, userId])
+  @@index([institutionId])
+  @@index([agenceId])
+  @@map("agents")
+}
+
+model Epargnant {
+  id            String      @id @default(uuid()) @db.Uuid
+  institutionId String      @db.Uuid
+  userId        String?     @unique @db.Uuid
+  clientCode    String
+  firstName     String
+  lastName      String
+  phone         String
+  address       String?
+  city          String?
+  status        SaverStatus @default(ACTIVE)
+
+  institution Institution @relation(fields: [institutionId], references: [id])
+  user        User?       @relation(fields: [userId], references: [id])
+
+  savingsAccounts CompteEpargne[]
+  notifications   Notification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([institutionId, clientCode])
+  @@index([institutionId])
+  @@index([phone])
+  @@map("epargnants")
+}
+
+// ==========================================
+// 4. PRODUITS ET COMPTES D'EPARGNE
+// ==========================================
+
+model ProduitEpargne {
+  id            String              @id @default(uuid()) @db.Uuid
+  institutionId String              @db.Uuid
+  name          String
+  code          String
+  category      ProductCategory
+  frequency     CollectionFrequency
+  minAmount     Decimal?            @db.Decimal(15, 2)
+  maxAmount     Decimal?            @db.Decimal(15, 2)
+  description   String?
+  status        ProductStatus       @default(ACTIVE)
+
+  institution Institution @relation(fields: [institutionId], references: [id])
+
+  collectionDays  JourCollecte[]
+  savingsAccounts CompteEpargne[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([institutionId, code])
+  @@index([institutionId])
+  @@map("produits_epargne")
+}
+
+model JourCollecte {
+  id            String   @id @default(uuid()) @db.Uuid
+  institutionId String   @db.Uuid
+  produitId     String   @db.Uuid
+  dayOfWeek     Int
+  collectionTime String?
+
+  institution Institution   @relation(fields: [institutionId], references: [id])
+  produit     ProduitEpargne @relation(fields: [produitId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([produitId, dayOfWeek])
+  @@index([institutionId])
+  @@map("jours_collecte")
+}
+
+model CompteEpargne {
+  id            String        @id @default(uuid()) @db.Uuid
+  institutionId String        @db.Uuid
+  epargnantId   String        @db.Uuid
+  produitId     String        @db.Uuid
+  accountNumber String
+  balance       Decimal       @default(0) @db.Decimal(15, 2)
+  status        AccountStatus @default(ACTIVE)
+  openedAt      DateTime      @default(now())
+  closedAt      DateTime?
+
+  institution Institution   @relation(fields: [institutionId], references: [id])
+  epargnant   Epargnant      @relation(fields: [epargnantId], references: [id])
+  produit     ProduitEpargne @relation(fields: [produitId], references: [id])
+
+  transactions Transaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([institutionId, accountNumber])
+  @@index([institutionId])
+  @@index([epargnantId])
+  @@index([produitId])
+  @@map("comptes_epargne")
+}
+
+// ==========================================
+// 5. TRANSACTIONS FINANCIERES
+// ==========================================
+
+model Transaction {
+  id              String            @id @default(uuid()) @db.Uuid
+  institutionId   String            @db.Uuid
+  compteEpargneId String            @db.Uuid
+  agentId         String?           @db.Uuid
+  reference       String
+  idempotencyKey  String
+  type            TransactionType
+  amount          Decimal           @db.Decimal(15, 2)
+  balanceBefore   Decimal?          @db.Decimal(15, 2)
+  balanceAfter    Decimal?          @db.Decimal(15, 2)
+  status          TransactionStatus @default(CONFIRMED)
+  description     String?
+  operationDate   DateTime          @default(now())
+  syncedAt        DateTime?
+
+  institution Institution   @relation(fields: [institutionId], references: [id])
+  compteEpargne CompteEpargne @relation(fields: [compteEpargneId], references: [id])
+  agent       Agent?        @relation(fields: [agentId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([institutionId, reference])
+  @@unique([institutionId, idempotencyKey])
+  @@index([institutionId])
+  @@index([compteEpargneId])
+  @@index([agentId])
+  @@index([operationDate])
+  @@map("transactions")
+}
+
+// ==========================================
+// 6. NOTIFICATIONS
+// ==========================================
+
+model Notification {
+  id            String              @id @default(uuid()) @db.Uuid
+  institutionId String              @db.Uuid
+  userId        String?             @db.Uuid
+  epargnantId   String?             @db.Uuid
+  type          NotificationType
+  channel       NotificationChannel @default(IN_APP)
+  status        NotificationStatus  @default(PENDING)
+  title         String
+  message       String
+  sentAt        DateTime?
+  readAt        DateTime?
+
+  institution Institution @relation(fields: [institutionId], references: [id])
+  user        User?       @relation(fields: [userId], references: [id])
+  epargnant   Epargnant?  @relation(fields: [epargnantId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([institutionId])
+  @@index([userId])
+  @@index([epargnantId])
+  @@map("notifications")
+}
+
+// ==========================================
+// 7. JOURNAL D'AUDIT
+// ==========================================
+
+model JournalAudit {
+  id            String  @id @default(uuid()) @db.Uuid
+  institutionId String? @db.Uuid
+  userId        String? @db.Uuid
+  action        String
+  entity        String
+  entityId      String?
+  details       Json?
+  ipAddress     String?
+
+  institution Institution? @relation(fields: [institutionId], references: [id])
+  user        User?         @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([institutionId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("journal_audit")
+}
