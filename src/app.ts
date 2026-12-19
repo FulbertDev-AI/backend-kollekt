@@ -7,6 +7,7 @@ import { registrationRouter } from "./routes/registrationRoutes.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import { authRouter } from "./routes/authRoutes.js";
 import { institutionAdminRouter, institutionRouter } from "./routes/institutionRoutes.js";
+import { institutionSupervisionRouter } from "./routes/institutionSupervisionRoutes.js";
 import { agencyAdminRouter, agencyInstitutionRouter } from "./routes/agencyRoutes.js";
 import { agentAdminRouter, agentInstitutionRouter } from "./routes/agentRoutes.js";
 import { saverAdminRouter, saverAgentRouter, saverInstitutionRouter } from "./routes/saverRoutes.js";
@@ -14,6 +15,8 @@ import { productAdminRouter, productInstitutionRouter } from "./routes/productRo
 import { accountAdminRouter, accountAgentRouter, accountInstitutionRouter } from "./routes/accountRoutes.js";
 import { depositAgentRouter } from "./routes/depositRoutes.js";
 import { withdrawalAgentRouter } from "./routes/withdrawalRoutes.js";
+import { dailyCloseAgentRouter } from "./routes/dailyCloseRoutes.js";
+import { operationsAgentRouter } from "./routes/operationsRoutes.js";
 
 export const app = express();
 
@@ -55,6 +58,7 @@ app.get("/api/health", async (_request: Request, response: Response) => {
 
 app.use("/api/registrations", registrationRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/institution", institutionSupervisionRouter);
 app.use("/api/institution", institutionRouter);
 app.use("/api/institutions", institutionAdminRouter);
 app.use("/api/institution/agencies", agencyInstitutionRouter);
@@ -71,4 +75,6 @@ app.use("/api/collecte/comptes", accountAgentRouter);
 app.use("/api/comptes", accountAdminRouter);
 app.use("/api/collecte/depots", depositAgentRouter);
 app.use("/api/collecte/retraits", withdrawalAgentRouter);
+app.use("/api/collecte/cloture-journaliere", dailyCloseAgentRouter);
+app.use("/api/collecte/operations", operationsAgentRouter);
 app.use(errorHandler);

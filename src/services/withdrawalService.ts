@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { prisma } from "../config/prisma.js";
 import { ApiError } from "../middlewares/errorHandler.js";
+import { assertIdempotentTransactionMatches } from "./transactionIdempotency.js";
 
 export type WithdrawalInput = {
   accountId: string;
@@ -64,9 +65,13 @@ export async function createWithdrawal(
       },
     });
     if (existing) {
-      if (existing.agentId !== agent.id) {
-        throw new ApiError(409, "Cette operation appartient deja a un autre agent.");
-      }
+      assertIdempotentTransactionMatches(existing, {
+        institutionId,
+        agentId: agent.id,
+        type: "WITHDRAWAL",
+        compteEpargneId: input.accountId,
+        amount: input.amount,
+      });
       return { transaction: existing, institution, agent, idempotent: true };
     }
 

@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { prisma } from "../config/prisma.js";
 import { ApiError } from "../middlewares/errorHandler.js";
+import { getDailyClosePeriod } from "./dailyCloseService.js";
+import { assertIdempotentTransactionMatches } from "./transactionIdempotency.js";
 
 export type DepositInput = {
   accountId: string;
@@ -71,9 +73,13 @@ export async function createDeposit(
       },
     });
     if (existing) {
-      if (existing.agentId !== agent.id) {
-        throw new ApiError(409, "Cette operation appartient deja a un autre agent.");
-      }
+      assertIdempotentTransactionMatches(existing, {
+        institutionId,
+        agentId: agent.id,
+        type: "DEPOSIT",
+        compteEpargneId: input.accountId,
+        amount: input.amount,
+      });
       return { transaction: existing, institution, agent, idempotent: true };
     }
 
@@ -195,10 +201,15 @@ export async function listAgentDeposits(
   const validStatus = ["CONFIRMED", "REJECTED"].includes(status ?? "")
     ? status as "CONFIRMED" | "REJECTED"
     : undefined;
-  const operationDate = dateFrom || dateTo
+  const start = dateFrom ? getDailyClosePeriod(dateFrom).start : undefined;
+  const endExclusive = dateTo ? getDailyClosePeriod(dateTo).end : undefined;
+  if (start && endExclusive && start.getTime() >= endExclusive.getTime()) {
+    throw new ApiError(400, "La date de debut doit preceder ou egaler la date de fin.");
+  }
+  const operationDate = start || endExclusive
     ? {
-        ...(dateFrom ? { gte: new Date(`${dateFrom}T00:00:00.000Z`) } : {}),
-        ...(dateTo ? { lte: new Date(`${dateTo}T23:59:59.999Z`) } : {}),
+        ...(start ? { gte: start } : {}),
+        ...(endExclusive ? { lt: endExclusive } : {}),
       }
     : undefined;
 
