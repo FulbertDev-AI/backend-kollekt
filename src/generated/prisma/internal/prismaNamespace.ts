@@ -1763,6 +1763,10 @@ export const InstitutionScalarFieldEnum = {
   city: 'city',
   logoUrl: 'logoUrl',
   primaryColor: 'primaryColor',
+  commercialName: 'commercialName',
+  secondaryColor: 'secondaryColor',
+  accentColor: 'accentColor',
+  backgroundColor: 'backgroundColor',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

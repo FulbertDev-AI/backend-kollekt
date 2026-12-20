@@ -35,6 +35,10 @@ export type InstitutionMinAggregateOutputType = {
   city: string | null
   logoUrl: string | null
   primaryColor: string | null
+  commercialName: string | null
+  secondaryColor: string | null
+  accentColor: string | null
+  backgroundColor: string | null
   status: $Enums.InstitutionStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -51,6 +55,10 @@ export type InstitutionMaxAggregateOutputType = {
   city: string | null
   logoUrl: string | null
   primaryColor: string | null
+  commercialName: string | null
+  secondaryColor: string | null
+  accentColor: string | null
+  backgroundColor: string | null
   status: $Enums.InstitutionStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -67,6 +75,10 @@ export type InstitutionCountAggregateOutputType = {
   city: number
   logoUrl: number
   primaryColor: number
+  commercialName: number
+  secondaryColor: number
+  accentColor: number
+  backgroundColor: number
   status: number
   createdAt: number
   updatedAt: number
@@ -85,6 +97,10 @@ export type InstitutionMinAggregateInputType = {
   city?: true
   logoUrl?: true
   primaryColor?: true
+  commercialName?: true
+  secondaryColor?: true
+  accentColor?: true
+  backgroundColor?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -101,6 +117,10 @@ export type InstitutionMaxAggregateInputType = {
   city?: true
   logoUrl?: true
   primaryColor?: true
+  commercialName?: true
+  secondaryColor?: true
+  accentColor?: true
+  backgroundColor?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -117,6 +137,10 @@ export type InstitutionCountAggregateInputType = {
   city?: true
   logoUrl?: true
   primaryColor?: true
+  commercialName?: true
+  secondaryColor?: true
+  accentColor?: true
+  backgroundColor?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -206,6 +230,10 @@ export type InstitutionGroupByOutputType = {
   city: string | null
   logoUrl: string | null
   primaryColor: string | null
+  commercialName: string | null
+  secondaryColor: string | null
+  accentColor: string | null
+  backgroundColor: string | null
   status: $Enums.InstitutionStatus
   createdAt: Date
   updatedAt: Date
@@ -243,6 +271,10 @@ export type InstitutionWhereInput = {
   city?: Prisma.StringNullableFilter<"Institution"> | string | null
   logoUrl?: Prisma.StringNullableFilter<"Institution"> | string | null
   primaryColor?: Prisma.StringNullableFilter<"Institution"> | string | null
+  commercialName?: Prisma.StringNullableFilter<"Institution"> | string | null
+  secondaryColor?: Prisma.StringNullableFilter<"Institution"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"Institution"> | string | null
+  backgroundColor?: Prisma.StringNullableFilter<"Institution"> | string | null
   status?: Prisma.EnumInstitutionStatusFilter<"Institution"> | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFilter<"Institution"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Institution"> | Date | string
@@ -273,6 +305,10 @@ export type InstitutionOrderByWithRelationInput = {
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  commercialName?: Prisma.SortOrderInput | Prisma.SortOrder
+  secondaryColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -306,6 +342,10 @@ export type InstitutionWhereUniqueInput = Prisma.AtLeast<{
   city?: Prisma.StringNullableFilter<"Institution"> | string | null
   logoUrl?: Prisma.StringNullableFilter<"Institution"> | string | null
   primaryColor?: Prisma.StringNullableFilter<"Institution"> | string | null
+  commercialName?: Prisma.StringNullableFilter<"Institution"> | string | null
+  secondaryColor?: Prisma.StringNullableFilter<"Institution"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"Institution"> | string | null
+  backgroundColor?: Prisma.StringNullableFilter<"Institution"> | string | null
   status?: Prisma.EnumInstitutionStatusFilter<"Institution"> | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFilter<"Institution"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Institution"> | Date | string
@@ -336,6 +376,10 @@ export type InstitutionOrderByWithAggregationInput = {
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  commercialName?: Prisma.SortOrderInput | Prisma.SortOrder
+  secondaryColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -358,6 +402,10 @@ export type InstitutionScalarWhereWithAggregatesInput = {
   city?: Prisma.StringNullableWithAggregatesFilter<"Institution"> | string | null
   logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Institution"> | string | null
   primaryColor?: Prisma.StringNullableWithAggregatesFilter<"Institution"> | string | null
+  commercialName?: Prisma.StringNullableWithAggregatesFilter<"Institution"> | string | null
+  secondaryColor?: Prisma.StringNullableWithAggregatesFilter<"Institution"> | string | null
+  accentColor?: Prisma.StringNullableWithAggregatesFilter<"Institution"> | string | null
+  backgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Institution"> | string | null
   status?: Prisma.EnumInstitutionStatusWithAggregatesFilter<"Institution"> | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Institution"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Institution"> | Date | string
@@ -373,6 +421,10 @@ export type InstitutionCreateInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -403,6 +455,10 @@ export type InstitutionUncheckedCreateInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -431,6 +487,10 @@ export type InstitutionUpdateInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -461,6 +521,10 @@ export type InstitutionUncheckedUpdateInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +554,10 @@ export type InstitutionCreateManyInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -505,6 +573,10 @@ export type InstitutionUpdateManyMutationInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -521,6 +593,10 @@ export type InstitutionUncheckedUpdateManyInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -547,6 +623,10 @@ export type InstitutionCountOrderByAggregateInput = {
   city?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
   primaryColor?: Prisma.SortOrder
+  commercialName?: Prisma.SortOrder
+  secondaryColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -563,6 +643,10 @@ export type InstitutionMaxOrderByAggregateInput = {
   city?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
   primaryColor?: Prisma.SortOrder
+  commercialName?: Prisma.SortOrder
+  secondaryColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -579,6 +663,10 @@ export type InstitutionMinOrderByAggregateInput = {
   city?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
   primaryColor?: Prisma.SortOrder
+  commercialName?: Prisma.SortOrder
+  secondaryColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -818,6 +906,10 @@ export type InstitutionCreateWithoutSessionsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -847,6 +939,10 @@ export type InstitutionUncheckedCreateWithoutSessionsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -890,6 +986,10 @@ export type InstitutionUpdateWithoutSessionsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -919,6 +1019,10 @@ export type InstitutionUncheckedUpdateWithoutSessionsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -946,6 +1050,10 @@ export type InstitutionCreateWithoutAuthenticationAttemptsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -975,6 +1083,10 @@ export type InstitutionUncheckedCreateWithoutAuthenticationAttemptsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1018,6 +1130,10 @@ export type InstitutionUpdateWithoutAuthenticationAttemptsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1047,6 +1163,10 @@ export type InstitutionUncheckedUpdateWithoutAuthenticationAttemptsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1074,6 +1194,10 @@ export type InstitutionCreateWithoutRolesInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1103,6 +1227,10 @@ export type InstitutionUncheckedCreateWithoutRolesInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1146,6 +1274,10 @@ export type InstitutionUpdateWithoutRolesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1175,6 +1307,10 @@ export type InstitutionUncheckedUpdateWithoutRolesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1202,6 +1338,10 @@ export type InstitutionCreateWithoutMembershipsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1231,6 +1371,10 @@ export type InstitutionUncheckedCreateWithoutMembershipsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1274,6 +1418,10 @@ export type InstitutionUpdateWithoutMembershipsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1303,6 +1451,10 @@ export type InstitutionUncheckedUpdateWithoutMembershipsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1330,6 +1482,10 @@ export type InstitutionCreateWithoutDemandeInscriptionInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1358,6 +1514,10 @@ export type InstitutionUncheckedCreateWithoutDemandeInscriptionInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1402,6 +1562,10 @@ export type InstitutionUpdateWithoutDemandeInscriptionInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1430,6 +1594,10 @@ export type InstitutionUncheckedUpdateWithoutDemandeInscriptionInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1458,6 +1626,10 @@ export type InstitutionCreateWithoutAgenciesInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1487,6 +1659,10 @@ export type InstitutionUncheckedCreateWithoutAgenciesInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1530,6 +1706,10 @@ export type InstitutionUpdateWithoutAgenciesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1559,6 +1739,10 @@ export type InstitutionUncheckedUpdateWithoutAgenciesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1586,6 +1770,10 @@ export type InstitutionCreateWithoutAgentsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1615,6 +1803,10 @@ export type InstitutionUncheckedCreateWithoutAgentsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1658,6 +1850,10 @@ export type InstitutionUpdateWithoutAgentsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1687,6 +1883,10 @@ export type InstitutionUncheckedUpdateWithoutAgentsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1714,6 +1914,10 @@ export type InstitutionCreateWithoutSaversInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1743,6 +1947,10 @@ export type InstitutionUncheckedCreateWithoutSaversInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1786,6 +1994,10 @@ export type InstitutionUpdateWithoutSaversInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1815,6 +2027,10 @@ export type InstitutionUncheckedUpdateWithoutSaversInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1842,6 +2058,10 @@ export type InstitutionCreateWithoutProductsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1871,6 +2091,10 @@ export type InstitutionUncheckedCreateWithoutProductsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1914,6 +2138,10 @@ export type InstitutionUpdateWithoutProductsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1943,6 +2171,10 @@ export type InstitutionUncheckedUpdateWithoutProductsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1970,6 +2202,10 @@ export type InstitutionCreateWithoutCollectionDaysInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1999,6 +2235,10 @@ export type InstitutionUncheckedCreateWithoutCollectionDaysInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2042,6 +2282,10 @@ export type InstitutionUpdateWithoutCollectionDaysInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2071,6 +2315,10 @@ export type InstitutionUncheckedUpdateWithoutCollectionDaysInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2098,6 +2346,10 @@ export type InstitutionCreateWithoutSavingsAccountsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2127,6 +2379,10 @@ export type InstitutionUncheckedCreateWithoutSavingsAccountsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2170,6 +2426,10 @@ export type InstitutionUpdateWithoutSavingsAccountsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2199,6 +2459,10 @@ export type InstitutionUncheckedUpdateWithoutSavingsAccountsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2226,6 +2490,10 @@ export type InstitutionCreateWithoutTransactionsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2255,6 +2523,10 @@ export type InstitutionUncheckedCreateWithoutTransactionsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2298,6 +2570,10 @@ export type InstitutionUpdateWithoutTransactionsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2327,6 +2603,10 @@ export type InstitutionUncheckedUpdateWithoutTransactionsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2354,6 +2634,10 @@ export type InstitutionCreateWithoutNotificationsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2383,6 +2667,10 @@ export type InstitutionUncheckedCreateWithoutNotificationsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2426,6 +2714,10 @@ export type InstitutionUpdateWithoutNotificationsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2455,6 +2747,10 @@ export type InstitutionUncheckedUpdateWithoutNotificationsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2482,6 +2778,10 @@ export type InstitutionCreateWithoutAuditLogsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2511,6 +2811,10 @@ export type InstitutionUncheckedCreateWithoutAuditLogsInput = {
   city?: string | null
   logoUrl?: string | null
   primaryColor?: string | null
+  commercialName?: string | null
+  secondaryColor?: string | null
+  accentColor?: string | null
+  backgroundColor?: string | null
   status?: $Enums.InstitutionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2554,6 +2858,10 @@ export type InstitutionUpdateWithoutAuditLogsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2583,6 +2891,10 @@ export type InstitutionUncheckedUpdateWithoutAuditLogsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commercialName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondaryColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInstitutionStatusFieldUpdateOperationsInput | $Enums.InstitutionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2750,6 +3062,10 @@ export type InstitutionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   city?: boolean
   logoUrl?: boolean
   primaryColor?: boolean
+  commercialName?: boolean
+  secondaryColor?: boolean
+  accentColor?: boolean
+  backgroundColor?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2781,6 +3097,10 @@ export type InstitutionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   city?: boolean
   logoUrl?: boolean
   primaryColor?: boolean
+  commercialName?: boolean
+  secondaryColor?: boolean
+  accentColor?: boolean
+  backgroundColor?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2798,6 +3118,10 @@ export type InstitutionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   city?: boolean
   logoUrl?: boolean
   primaryColor?: boolean
+  commercialName?: boolean
+  secondaryColor?: boolean
+  accentColor?: boolean
+  backgroundColor?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2815,12 +3139,16 @@ export type InstitutionSelectScalar = {
   city?: boolean
   logoUrl?: boolean
   primaryColor?: boolean
+  commercialName?: boolean
+  secondaryColor?: boolean
+  accentColor?: boolean
+  backgroundColor?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InstitutionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "demandeInscriptionId" | "name" | "slug" | "email" | "phone" | "address" | "city" | "logoUrl" | "primaryColor" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["institution"]>
+export type InstitutionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "demandeInscriptionId" | "name" | "slug" | "email" | "phone" | "address" | "city" | "logoUrl" | "primaryColor" | "commercialName" | "secondaryColor" | "accentColor" | "backgroundColor" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["institution"]>
 export type InstitutionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   demandeInscription?: boolean | Prisma.Institution$demandeInscriptionArgs<ExtArgs>
   agencies?: boolean | Prisma.Institution$agenciesArgs<ExtArgs>
@@ -2874,6 +3202,10 @@ export type $InstitutionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     city: string | null
     logoUrl: string | null
     primaryColor: string | null
+    commercialName: string | null
+    secondaryColor: string | null
+    accentColor: string | null
+    backgroundColor: string | null
     status: $Enums.InstitutionStatus
     createdAt: Date
     updatedAt: Date
@@ -3324,6 +3656,10 @@ export interface InstitutionFieldRefs {
   readonly city: Prisma.FieldRef<"Institution", 'String'>
   readonly logoUrl: Prisma.FieldRef<"Institution", 'String'>
   readonly primaryColor: Prisma.FieldRef<"Institution", 'String'>
+  readonly commercialName: Prisma.FieldRef<"Institution", 'String'>
+  readonly secondaryColor: Prisma.FieldRef<"Institution", 'String'>
+  readonly accentColor: Prisma.FieldRef<"Institution", 'String'>
+  readonly backgroundColor: Prisma.FieldRef<"Institution", 'String'>
   readonly status: Prisma.FieldRef<"Institution", 'InstitutionStatus'>
   readonly createdAt: Prisma.FieldRef<"Institution", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Institution", 'DateTime'>

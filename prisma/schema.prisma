@@ -257,6 +257,10 @@ model Institution {
   city                String?
   logoUrl             String?
   primaryColor        String?           @default("#1F7A63")
+  commercialName      String?
+  secondaryColor      String?           @default("#E8F2EE")
+  accentColor         String?           @default("#C8E6D7")
+  backgroundColor     String?           @default("#F6F8F7")
   status              InstitutionStatus @default(PENDING)
 
   demandeInscription DemandeInscription? @relation(fields: [demandeInscriptionId], references: [id])

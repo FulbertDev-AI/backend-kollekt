@@ -1,7 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import {
   requireActiveInstitution,
-  requirePlatformRole,
   requireRole,
   requireSession,
 } from "../middlewares/authMiddleware.js";
@@ -9,7 +8,6 @@ import { ApiError } from "../middlewares/errorHandler.js";
 import {
   createAgent,
   getAgentDetail,
-  listAdminAgents,
   listInstitutionAgents,
   normalizeAgentInput,
   setAgentStatus,
@@ -17,7 +15,6 @@ import {
 } from "../services/agentService.js";
 
 export const agentInstitutionRouter = Router();
-export const agentAdminRouter = Router();
 
 agentInstitutionRouter.get(
   "/",
@@ -121,29 +118,4 @@ agentInstitutionRouter.post(
   },
 );
 
-agentAdminRouter.get(
-  "/",
-  requireSession,
-  requirePlatformRole("SUPER_ADMIN"),
-  async (request: Request, response: Response) => {
-    const result = await listAdminAgents(
-      typeof request.query.institutionId === "string" ? request.query.institutionId : undefined,
-      typeof request.query.agenceId === "string" ? request.query.agenceId : undefined,
-      typeof request.query.status === "string" ? request.query.status : undefined,
-      typeof request.query.search === "string" ? request.query.search : undefined,
-      Number(request.query.page ?? 1),
-      Number(request.query.limit ?? 20),
-    );
-    response.status(200).json({ data: result });
-  },
-);
 
-agentAdminRouter.get(
-  "/:id",
-  requireSession,
-  requirePlatformRole("SUPER_ADMIN"),
-  async (request: Request, response: Response) => {
-    const agent = await getAgentDetail(String(request.params.id));
-    response.status(200).json({ data: agent });
-  },
-);

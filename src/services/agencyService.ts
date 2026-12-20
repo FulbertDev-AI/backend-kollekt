@@ -80,59 +80,6 @@ export async function listInstitutionAgencies(
   };
 }
 
-export async function listAdminAgencies(
-  institutionId?: string,
-  search?: string,
-  status?: string,
-  page = 1,
-  limit = 20,
-) {
-  const safeLimit = Math.min(Math.max(limit, 1), 100);
-  const safePage = Math.max(page, 1);
-  const term = search?.trim();
-  const isActive = status === "ACTIVE"
-    ? true
-    : status === "INACTIVE"
-      ? false
-      : undefined;
-
-  const where = {
-    ...(institutionId ? { institutionId } : {}),
-    ...(isActive !== undefined ? { isActive } : {}),
-    ...(term ? {
-      OR: [
-        { name: { contains: term, mode: "insensitive" as const } },
-        { code: { contains: term, mode: "insensitive" as const } },
-        { city: { contains: term, mode: "insensitive" as const } },
-      ],
-    } : {}),
-  };
-
-  const [items, total] = await prisma.$transaction([
-    prisma.agence.findMany({
-      where,
-      include: {
-        institution: { select: { id: true, name: true, slug: true, status: true } },
-        _count: { select: { agents: true } },
-      },
-      orderBy: { createdAt: "desc" },
-      skip: (safePage - 1) * safeLimit,
-      take: safeLimit,
-    }),
-    prisma.agence.count({ where }),
-  ]);
-
-  return {
-    items,
-    pagination: {
-      page: safePage,
-      limit: safeLimit,
-      total,
-      totalPages: Math.ceil(total / safeLimit),
-    },
-  };
-}
-
 export async function getAgencyDetail(
   agencyId: string,
   institutionId?: string,

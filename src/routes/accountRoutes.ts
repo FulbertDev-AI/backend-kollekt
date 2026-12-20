@@ -1,7 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import {
   requireActiveInstitution,
-  requirePlatformRole,
   requireRole,
   requireSession,
 } from "../middlewares/authMiddleware.js";
@@ -16,7 +15,6 @@ import {
 
 export const accountInstitutionRouter = Router();
 export const accountAgentRouter = Router();
-export const accountAdminRouter = Router();
 
 function institutionIdFromRequest(request: Request) {
   const institutionId = request.auth?.institutionId;
@@ -130,32 +128,4 @@ accountAgentRouter.get(
   },
 );
 
-accountAdminRouter.get(
-  "/",
-  requireSession,
-  requirePlatformRole("SUPER_ADMIN"),
-  async (request: Request, response: Response) => {
-    const institutionId = typeof request.query.institutionId === "string"
-      ? request.query.institutionId
-      : undefined;
-    const result = await listAccounts(
-      institutionId,
-      typeof request.query.search === "string" ? request.query.search : undefined,
-      typeof request.query.produitId === "string" ? request.query.produitId : undefined,
-      typeof request.query.status === "string" ? request.query.status : undefined,
-      Number(request.query.page ?? 1),
-      Number(request.query.limit ?? 20),
-    );
-    response.status(200).json({ data: result });
-  },
-);
 
-accountAdminRouter.get(
-  "/:id",
-  requireSession,
-  requirePlatformRole("SUPER_ADMIN"),
-  async (request: Request, response: Response) => {
-    const account = await getAccountDetail(String(request.params.id));
-    response.status(200).json({ data: account });
-  },
-);

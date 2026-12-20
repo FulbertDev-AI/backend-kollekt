@@ -106,66 +106,6 @@ export async function listInstitutionAgents(
   };
 }
 
-export async function listAdminAgents(
-  institutionId?: string,
-  agenceId?: string,
-  status?: string,
-  search?: string,
-  page = 1,
-  limit = 20,
-) {
-  const safeLimit = Math.min(Math.max(limit, 1), 100);
-  const safePage = Math.max(page, 1);
-  const term = search?.trim();
-  const validStatus = ["ACTIVE", "INACTIVE", "SUSPENDED"].includes(status ?? "")
-    ? status as "ACTIVE" | "INACTIVE" | "SUSPENDED"
-    : undefined;
-
-  const where = {
-    ...(institutionId ? { institutionId } : {}),
-    ...(agenceId ? { agenceId } : {}),
-    ...(validStatus ? { status: validStatus } : {}),
-    ...(term ? {
-      OR: [
-        { matricule: { contains: term, mode: "insensitive" as const } },
-        { address: { contains: term, mode: "insensitive" as const } },
-        { user: {
-          OR: [
-            { firstName: { contains: term, mode: "insensitive" as const } },
-            { lastName: { contains: term, mode: "insensitive" as const } },
-            { phone: { contains: term, mode: "insensitive" as const } },
-          ],
-        } },
-      ],
-    } : {}),
-  };
-
-  const [items, total] = await prisma.$transaction([
-    prisma.agent.findMany({
-      where,
-      include: {
-        institution: { select: { id: true, name: true, slug: true, status: true } },
-        agence: { select: { id: true, name: true, code: true, isActive: true } },
-        user: { select: { id: true, email: true, firstName: true, lastName: true, phone: true, status: true } },
-      },
-      orderBy: { createdAt: "desc" },
-      skip: (safePage - 1) * safeLimit,
-      take: safeLimit,
-    }),
-    prisma.agent.count({ where }),
-  ]);
-
-  return {
-    items,
-    pagination: {
-      page: safePage,
-      limit: safeLimit,
-      total,
-      totalPages: Math.ceil(total / safeLimit),
-    },
-  };
-}
-
 export async function getAgentDetail(agentId: string, institutionId?: string) {
   const agent = await prisma.agent.findFirst({
     where: {

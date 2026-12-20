@@ -38,7 +38,19 @@ export async function listInstitutions(
   const [items, total] = await prisma.$transaction([
     prisma.institution.findMany({
       where,
-      include: {
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        email: true,
+        phone: true,
+        address: true,
+        city: true,
+        logoUrl: true,
+        commercialName: true,
+        status: true,
+        createdAt: true,
+        updatedAt: true,
         demandeInscription: { select: { sigle: true } },
       },
       orderBy: { createdAt: "desc" },
@@ -62,21 +74,27 @@ export async function listInstitutions(
 export async function getInstitutionDetail(id: string) {
   const institution = await prisma.institution.findUnique({
     where: { id },
-    include: {
-      demandeInscription: true,
-      memberships: {
-        include: {
-          user: {
-            select: {
-              id: true,
-              email: true,
-              firstName: true,
-              lastName: true,
-              phone: true,
-              status: true,
-            },
-          },
-          role: { select: { code: true, name: true } },
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      email: true,
+      phone: true,
+      address: true,
+      city: true,
+      logoUrl: true,
+      commercialName: true,
+      status: true,
+      createdAt: true,
+      updatedAt: true,
+      demandeInscription: {
+        select: {
+          sigle: true,
+          nomResponsable: true,
+          fonctionResponsable: true,
+          statut: true,
+          dateDecision: true,
+          createdAt: true,
         },
       },
       auditLogs: {
@@ -89,11 +107,7 @@ export async function getInstitutionDetail(id: string) {
             ],
           },
         },
-        include: {
-          user: {
-            select: { id: true, email: true, firstName: true, lastName: true },
-          },
-        },
+        select: { id: true, action: true, details: true, createdAt: true },
         orderBy: { createdAt: "desc" },
       },
     },
@@ -119,6 +133,7 @@ export async function activateInstitution(id: string, actorUserId?: string) {
     const updated = await tx.institution.update({
       where: { id },
       data: { status: "ACTIVE" },
+      select: { id: true, name: true, slug: true, status: true, updatedAt: true },
     });
 
     await tx.journalAudit.create({
@@ -153,6 +168,7 @@ export async function suspendInstitution(
     const updated = await tx.institution.update({
       where: { id },
       data: { status: "SUSPENDED" },
+      select: { id: true, name: true, slug: true, status: true, updatedAt: true },
     });
 
     await tx.journalAudit.create({

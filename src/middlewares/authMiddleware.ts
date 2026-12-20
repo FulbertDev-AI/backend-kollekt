@@ -50,9 +50,10 @@ export function requirePlatformRole(role: PlatformRole) {
   };
 }
 
-export function requireRole(roleCode: string) {
+export function requireRole(roleCode: string | string[]) {
+  const allowed = Array.isArray(roleCode) ? roleCode : [roleCode];
   return (request: Request, _response: Response, next: NextFunction) => {
-    if (!request.auth?.roleCodes.includes(roleCode)) {
+    if (!request.auth?.roleCodes.some((code) => allowed.includes(code))) {
       next(new ApiError(403, "Acces interdit."));
       return;
     }

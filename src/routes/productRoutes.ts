@@ -1,7 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import {
   requireActiveInstitution,
-  requirePlatformRole,
   requireRole,
   requireSession,
 } from "../middlewares/authMiddleware.js";
@@ -16,7 +15,6 @@ import {
 } from "../services/productService.js";
 
 export const productInstitutionRouter = Router();
-export const productAdminRouter = Router();
 
 function institutionIdFromRequest(request: Request) {
   const institutionId = request.auth?.institutionId;
@@ -120,32 +118,4 @@ productInstitutionRouter.post(
   },
 );
 
-productAdminRouter.get(
-  "/",
-  requireSession,
-  requirePlatformRole("SUPER_ADMIN"),
-  async (request: Request, response: Response) => {
-    const institutionId = typeof request.query.institutionId === "string"
-      ? request.query.institutionId
-      : undefined;
-    const result = await listProducts(
-      institutionId,
-      typeof request.query.search === "string" ? request.query.search : undefined,
-      typeof request.query.category === "string" ? request.query.category : undefined,
-      typeof request.query.status === "string" ? request.query.status : undefined,
-      Number(request.query.page ?? 1),
-      Number(request.query.limit ?? 20),
-    );
-    response.status(200).json({ data: result });
-  },
-);
 
-productAdminRouter.get(
-  "/:id",
-  requireSession,
-  requirePlatformRole("SUPER_ADMIN"),
-  async (request: Request, response: Response) => {
-    const product = await getProductDetail(String(request.params.id));
-    response.status(200).json({ data: product });
-  },
-);

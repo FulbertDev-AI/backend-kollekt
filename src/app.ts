@@ -8,11 +8,11 @@ import { errorHandler } from "./middlewares/errorHandler.js";
 import { authRouter } from "./routes/authRoutes.js";
 import { institutionAdminRouter, institutionRouter } from "./routes/institutionRoutes.js";
 import { institutionSupervisionRouter } from "./routes/institutionSupervisionRoutes.js";
-import { agencyAdminRouter, agencyInstitutionRouter } from "./routes/agencyRoutes.js";
-import { agentAdminRouter, agentInstitutionRouter } from "./routes/agentRoutes.js";
-import { saverAdminRouter, saverAgentRouter, saverInstitutionRouter } from "./routes/saverRoutes.js";
-import { productAdminRouter, productInstitutionRouter } from "./routes/productRoutes.js";
-import { accountAdminRouter, accountAgentRouter, accountInstitutionRouter } from "./routes/accountRoutes.js";
+import { agencyInstitutionRouter } from "./routes/agencyRoutes.js";
+import { agentInstitutionRouter } from "./routes/agentRoutes.js";
+import { saverAgentRouter, saverInstitutionRouter } from "./routes/saverRoutes.js";
+import { productInstitutionRouter } from "./routes/productRoutes.js";
+import { accountAgentRouter, accountInstitutionRouter } from "./routes/accountRoutes.js";
 import { depositAgentRouter } from "./routes/depositRoutes.js";
 import { withdrawalAgentRouter } from "./routes/withdrawalRoutes.js";
 import { dailyCloseAgentRouter } from "./routes/dailyCloseRoutes.js";
@@ -39,7 +39,7 @@ app.use(cors({
   credentials: true,
 }));
 app.use(morgan("dev"));
-app.use(express.json({ limit: "32kb" }));
+app.use(express.json({ limit: "2mb" }));
 
 app.get("/api/health", async (_request: Request, response: Response) => {
   try {
@@ -62,17 +62,12 @@ app.use("/api/institution", institutionSupervisionRouter);
 app.use("/api/institution", institutionRouter);
 app.use("/api/institutions", institutionAdminRouter);
 app.use("/api/institution/agencies", agencyInstitutionRouter);
-app.use("/api/agencies", agencyAdminRouter);
 app.use("/api/institution/agents", agentInstitutionRouter);
-app.use("/api/agents", agentAdminRouter);
 app.use("/api/institution/epargnants", saverInstitutionRouter);
 app.use("/api/collecte/epargnants", saverAgentRouter);
-app.use("/api/epargnants", saverAdminRouter);
 app.use("/api/institution/produits", productInstitutionRouter);
-app.use("/api/produits", productAdminRouter);
 app.use("/api/institution/comptes", accountInstitutionRouter);
 app.use("/api/collecte/comptes", accountAgentRouter);
-app.use("/api/comptes", accountAdminRouter);
 app.use("/api/collecte/depots", depositAgentRouter);
 app.use("/api/collecte/retraits", withdrawalAgentRouter);
 app.use("/api/collecte/cloture-journaliere", dailyCloseAgentRouter);

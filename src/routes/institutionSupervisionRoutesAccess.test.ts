@@ -19,6 +19,13 @@ test("les routes de supervision institutionnelle sont enregistrees des le demarr
       "/api/institution/supervision/agents?search=Test&page=1&limit=20",
       "/api/institution/supervision/agencies",
       "/api/institution/supervision/agencies?search=Test&page=1&limit=20",
+      "/api/institution/performance/agents",
+      "/api/institution/performance/agents?dateFrom=2026-12-18&dateTo=2026-12-18&page=1&limit=20",
+      "/api/institution/audit",
+      "/api/institution/audit?search=AGENT&page=1&limit=20",
+      "/api/institution/reconciliation",
+      "/api/institution/reconciliation?signal=ECART&page=1&limit=20",
+      "/api/institution/branding",
     ];
 
     for (const route of routes) {

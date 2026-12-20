@@ -50,7 +50,7 @@ export async function listRegistrations(status?: string, page = 1, limit = 20) {
   const [items, total] = await prisma.$transaction([
     prisma.demandeInscription.findMany({
       where,
-      include: { institution: true },
+      include: { institution: { select: { id: true, name: true, slug: true, status: true } } },
       orderBy: { createdAt: "desc" },
       skip: (safePage - 1) * safeLimit,
       take: safeLimit,
@@ -72,7 +72,7 @@ export async function listRegistrations(status?: string, page = 1, limit = 20) {
 export async function getRegistration(id: string) {
   const registration = await prisma.demandeInscription.findUnique({
     where: { id },
-    include: { institution: true },
+    include: { institution: { select: { id: true, name: true, slug: true, status: true } } },
   });
 
   if (!registration) {
@@ -132,6 +132,7 @@ export async function approveRegistration(id: string, decidedByUserId?: string) 
         status: "ACTIVE",
         demandeInscriptionId: registration.id,
       },
+      select: { id: true, name: true, slug: true, status: true, createdAt: true },
     });
 
     const updated = await tx.demandeInscription.update({

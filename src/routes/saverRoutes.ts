@@ -1,7 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import {
   requireActiveInstitution,
-  requirePlatformRole,
   requireRole,
   requireSession,
 } from "../middlewares/authMiddleware.js";
@@ -17,7 +16,6 @@ import {
 
 export const saverInstitutionRouter = Router();
 export const saverAgentRouter = Router();
-export const saverAdminRouter = Router();
 
 function institutionIdFromRequest(request: Request) {
   const institutionId = request.auth?.institutionId;
@@ -162,31 +160,4 @@ saverAgentRouter.get(
   },
 );
 
-saverAdminRouter.get(
-  "/",
-  requireSession,
-  requirePlatformRole("SUPER_ADMIN"),
-  async (request: Request, response: Response) => {
-    const institutionId = typeof request.query.institutionId === "string"
-      ? request.query.institutionId
-      : undefined;
-    const result = await listSavers(
-      institutionId,
-      typeof request.query.search === "string" ? request.query.search : undefined,
-      typeof request.query.status === "string" ? request.query.status : undefined,
-      Number(request.query.page ?? 1),
-      Number(request.query.limit ?? 20),
-    );
-    response.status(200).json({ data: result });
-  },
-);
 
-saverAdminRouter.get(
-  "/:id",
-  requireSession,
-  requirePlatformRole("SUPER_ADMIN"),
-  async (request: Request, response: Response) => {
-    const saver = await getSaverDetail(String(request.params.id));
-    response.status(200).json({ data: saver });
-  },
-);
