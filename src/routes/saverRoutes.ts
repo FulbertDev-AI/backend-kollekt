@@ -13,6 +13,12 @@ import {
   setSaverStatus,
   updateSaver,
 } from "../services/saverService.js";
+import {
+  getSaverAccessState,
+  resetSaverPassword,
+  setSaverAccessStatus,
+  type SaverAccessAction,
+} from "../services/saverAccessService.js";
 
 export const saverInstitutionRouter = Router();
 export const saverAgentRouter = Router();
@@ -49,8 +55,9 @@ saverInstitutionRouter.post(
     const institutionId = institutionIdFromRequest(request);
     const input = normalizeSaverInput(request.body);
     if (!input) throw new ApiError(400, "Les informations personnelles sont invalides.");
-    const saver = await createSaver(institutionId, input, request.auth?.userId);
-    response.status(201).json({ data: saver });
+    const result = await createSaver(institutionId, input, request.auth?.userId);
+    response.setHeader("Cache-Control", "no-store");
+    response.status(201).json({ data: result });
   },
 );
 
@@ -81,6 +88,56 @@ saverInstitutionRouter.patch(
       request.auth?.userId,
     );
     response.status(200).json({ data: saver });
+  },
+);
+
+saverInstitutionRouter.get(
+  "/:id/access",
+  requireSession,
+  requireRole("RESPONSABLE_IMF"),
+  async (request: Request, response: Response) => {
+    const institutionId = institutionIdFromRequest(request);
+    const result = await getSaverAccessState(
+      institutionId,
+      String(request.params.id),
+    );
+    response.status(200).json({ data: result });
+  },
+);
+
+for (const action of ["suspend", "reactivate", "block"] as const) {
+  saverInstitutionRouter.post(
+    `/:id/access/${action}`,
+    requireSession,
+    requireRole("RESPONSABLE_IMF"),
+    requireActiveInstitution,
+    async (request: Request, response: Response) => {
+      const institutionId = institutionIdFromRequest(request);
+      const result = await setSaverAccessStatus(
+        institutionId,
+        String(request.params.id),
+        action as SaverAccessAction,
+        request.auth?.userId,
+      );
+      response.status(200).json({ data: result });
+    },
+  );
+}
+
+saverInstitutionRouter.post(
+  "/:id/access/reset-password",
+  requireSession,
+  requireRole("RESPONSABLE_IMF"),
+  requireActiveInstitution,
+  async (request: Request, response: Response) => {
+    const institutionId = institutionIdFromRequest(request);
+    const result = await resetSaverPassword(
+      institutionId,
+      String(request.params.id),
+      request.auth?.userId,
+    );
+    response.setHeader("Cache-Control", "no-store");
+    response.status(200).json({ data: result });
   },
 );
 
@@ -144,8 +201,9 @@ saverAgentRouter.post(
     const institutionId = institutionIdFromRequest(request);
     const input = normalizeSaverInput(request.body);
     if (!input) throw new ApiError(400, "Les informations personnelles sont invalides.");
-    const saver = await createSaver(institutionId, input, request.auth?.userId);
-    response.status(201).json({ data: saver });
+    const result = await createSaver(institutionId, input, request.auth?.userId);
+    response.setHeader("Cache-Control", "no-store");
+    response.status(201).json({ data: result });
   },
 );
 

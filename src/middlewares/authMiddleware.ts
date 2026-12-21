@@ -61,6 +61,75 @@ export function requireRole(roleCode: string | string[]) {
   };
 }
 
+export function requireSaverAccess(options: { allowPendingPinChange?: boolean } = {}) {
+  return async (request: Request, _response: Response, next: NextFunction) => {
+    try {
+      const userId = request.auth?.userId;
+      const institutionId = request.auth?.institutionId;
+      if (!userId || !institutionId) {
+        throw new ApiError(403, "Acces epargnant indisponible.");
+      }
+
+      // Le profil est retrouve uniquement depuis la session : aucun id client.
+      const saver = await prisma.epargnant.findFirst({
+        where: { userId, institutionId },
+        select: {
+          id: true,
+          clientCode: true,
+          firstName: true,
+          lastName: true,
+          status: true,
+          user: { select: { mustChangePassword: true } },
+        },
+      });
+      if (!saver || saver.status !== "ACTIVE") {
+        throw new ApiError(403, "Acces epargnant indisponible.");
+      }
+
+      // Le role EPARGNANT doit appartenir a l'institution de la session.
+      const membership = await prisma.institutionUser.findUnique({
+        where: { userId_institutionId: { userId, institutionId } },
+        select: { role: { select: { code: true } } },
+      });
+      if (!membership || membership.role.code !== "EPARGNANT") {
+        throw new ApiError(403, "Acces epargnant indisponible.");
+      }
+
+      const institution = await prisma.institution.findUnique({
+        where: { id: institutionId },
+        select: { status: true, name: true, slug: true, commercialName: true, logoUrl: true },
+      });
+      if (!institution || institution.status !== "ACTIVE") {
+        throw new ApiError(403, "Cette institution n'est pas active.");
+      }
+
+      const mustChangePassword = saver.user?.mustChangePassword ?? false;
+      if (mustChangePassword && !options.allowPendingPinChange) {
+        throw new ApiError(403, "Vous devez definir un nouveau mot de passe avant de continuer.");
+      }
+
+      request.saver = {
+        id: saver.id,
+        userId,
+        institutionId,
+        clientCode: saver.clientCode,
+        firstName: saver.firstName,
+        lastName: saver.lastName,
+        mustChangePassword,
+        institution: {
+          name: institution.name,
+          slug: institution.slug,
+          commercialName: institution.commercialName,
+          logoUrl: institution.logoUrl,
+        },
+      };
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
 export async function requireActiveInstitution(
   request: Request,
   _response: Response,

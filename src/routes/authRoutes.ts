@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from "express";
 import { ApiError } from "../middlewares/errorHandler.js";
 import { clearSessionCookie, requireSession } from "../middlewares/authMiddleware.js";
 import {
-  authenticateEmailPassword,
+  authenticateCredentials,
   parseSessionCookie,
   revokeSessionByToken,
   SESSION_COOKIE_NAME,
@@ -13,18 +13,21 @@ import { prisma } from "../config/prisma.js";
 export const authRouter = Router();
 
 authRouter.post("/login", async (request: Request, response: Response) => {
-  const email = typeof request.body?.email === "string"
-    ? request.body.email.trim()
-    : "";
+  // "identifier" est le champ officiel ; "email" reste accepte pour compatibilite.
+  const identifier = typeof request.body?.identifier === "string"
+    ? request.body.identifier.trim()
+    : typeof request.body?.email === "string"
+      ? request.body.email.trim()
+      : "";
   const password = typeof request.body?.password === "string"
     ? request.body.password
     : "";
 
-  if (!email || !password) {
-    throw new ApiError(400, "Adresse e-mail et mot de passe requis.");
+  if (!identifier || !password) {
+    throw new ApiError(400, "Identifiant et mot de passe requis.");
   }
 
-  const result = await authenticateEmailPassword(request, email, password);
+  const result = await authenticateCredentials(request, identifier, password);
 
   response.cookie(SESSION_COOKIE_NAME, result.token, {
     httpOnly: true,
@@ -37,6 +40,7 @@ authRouter.post("/login", async (request: Request, response: Response) => {
   response.status(200).json({
     data: {
       user: result.user,
+      mustChangePassword: result.mustChangePassword,
       redirectTo: result.redirectTo,
     },
   });
@@ -45,7 +49,12 @@ authRouter.post("/login", async (request: Request, response: Response) => {
 authRouter.get("/me", requireSession, async (request: Request, response: Response) => {
   const user = await prisma.user.findUnique({
     where: { id: request.auth?.userId },
-    select: { firstName: true, lastName: true, email: true },
+    select: {
+      firstName: true,
+      lastName: true,
+      email: true,
+      saverProfile: { select: { id: true } },
+    },
   });
   response.status(200).json({
     data: {
@@ -55,7 +64,8 @@ authRouter.get("/me", requireSession, async (request: Request, response: Respons
       roleCodes: request.auth?.roleCodes,
       firstName: user?.firstName,
       lastName: user?.lastName,
-      email: user?.email,
+      // L'e-mail technique des epargnants n'est jamais expose.
+      email: user?.saverProfile ? null : user?.email,
     },
   });
 });

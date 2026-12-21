@@ -10,4 +10,11 @@ if (!databaseUrl) {
 
 const adapter = new PrismaPg({ connectionString: databaseUrl });
 
-export const prisma = new PrismaClient({ adapter });
+// Le hash du PIN ne doit jamais quitter le serveur par defaut :
+// il faut un select explicite pour le lire (services d'authentification uniquement).
+export const prisma = new PrismaClient({
+  adapter,
+  omit: {
+    epargnant: { pinHash: true },
+  },
+});

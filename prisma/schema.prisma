@@ -121,6 +121,7 @@ model User {
   failedLoginAttempts Int @default(0)
   lockedUntil         DateTime?
   lastLoginAt         DateTime?
+  mustChangePassword  Boolean      @default(false)
 
   memberships  InstitutionUser[]
   agents       Agent[]
@@ -346,6 +347,9 @@ model Epargnant {
   address       String?
   city          String?
   status        SaverStatus @default(ACTIVE)
+  pinHash       String?
+  pinUpdatedAt  DateTime?
+  pinMustChange Boolean     @default(true)
 
   institution Institution @relation(fields: [institutionId], references: [id])
   user        User?       @relation(fields: [userId], references: [id])
@@ -357,6 +361,7 @@ model Epargnant {
   updatedAt DateTime @updatedAt
 
   @@unique([institutionId, clientCode])
+  @@unique([clientCode])
   @@index([institutionId])
   @@index([phone])
   @@map("epargnants")

@@ -33,13 +33,13 @@ function genericLoginError(): ApiError {
   return new ApiError(401, "Identifiant ou mot de passe incorrect.");
 }
 
-export async function authenticateEmailPassword(
+export async function authenticateCredentials(
   request: Request,
-  email: string,
+  identifier: string,
   password: string,
 ) {
-  const normalizedEmail = normalizeEmail(email);
-  const fingerprint = hashIdentifier(normalizedEmail);
+  const normalizedIdentifier = identifier.trim();
+  const fingerprint = hashIdentifier(normalizedIdentifier);
   const ipAddress = getClientIp(request);
   const userAgent = request.header("user-agent");
 
@@ -63,17 +63,55 @@ export async function authenticateEmailPassword(
     throw new ApiError(429, "Trop de tentatives. Reessayez dans quelques minutes.");
   }
 
-  const user = await prisma.user.findUnique({
-    where: { email: normalizedEmail },
-    include: {
-      memberships: {
-        include: {
-          institution: true,
-          role: true,
+  const isEmailIdentifier = normalizedIdentifier.includes("@");
+  let saverInstitutionId: string | undefined;
+  let user;
+
+  if (isEmailIdentifier) {
+    user = await prisma.user.findUnique({
+      where: { email: normalizeEmail(normalizedIdentifier) },
+      include: {
+        memberships: {
+          include: {
+            institution: true,
+            role: true,
+          },
         },
       },
-    },
-  });
+    });
+  } else {
+    // Reference client : unique globalement depuis la migration saver_common_auth.
+    const saver = await prisma.epargnant.findUnique({
+      where: { clientCode: normalizedIdentifier.toUpperCase() },
+      select: { institutionId: true, userId: true, status: true },
+    });
+    if (saver?.userId && saver.status === "ACTIVE") {
+      saverInstitutionId = saver.institutionId;
+      user = await prisma.user.findUnique({
+        where: { id: saver.userId },
+        include: {
+          memberships: {
+            include: {
+              institution: true,
+              role: true,
+            },
+          },
+        },
+      });
+    } else {
+      user = null;
+    }
+  }
+
+  if (saverInstitutionId && user) {
+    const saverMembership = user.memberships.find(
+      (membership) => membership.institutionId === saverInstitutionId
+        && membership.role.code === "EPARGNANT",
+    );
+    if (!saverMembership || saverMembership.institution.status !== "ACTIVE") {
+      user = null;
+    }
+  }
 
   if (!user || user.status !== "ACTIVE") {
     await prisma.authenticationAttempt.create({
@@ -139,9 +177,9 @@ export async function authenticateEmailPassword(
 
   const activeMemberships = user.memberships;
 
-  const institutionId = activeMemberships.length === 1
+  const institutionId = saverInstitutionId ?? (activeMemberships.length === 1
     ? activeMemberships[0].institutionId
-    : null;
+    : null);
 
   const token = randomBytes(32).toString("base64url");
   const tokenHash = hashSessionToken(token);
@@ -209,6 +247,7 @@ export async function authenticateEmailPassword(
       institutionId,
       institutionName: activeMemberships[0]?.institution.name ?? null,
     },
+    mustChangePassword: user.mustChangePassword,
     redirectTo,
   };
 }

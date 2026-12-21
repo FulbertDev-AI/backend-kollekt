@@ -97,6 +97,7 @@ export const UserScalarFieldEnum = {
   failedLoginAttempts: 'failedLoginAttempts',
   lockedUntil: 'lockedUntil',
   lastLoginAt: 'lastLoginAt',
+  mustChangePassword: 'mustChangePassword',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -247,6 +248,9 @@ export const EpargnantScalarFieldEnum = {
   address: 'address',
   city: 'city',
   status: 'status',
+  pinHash: 'pinHash',
+  pinUpdatedAt: 'pinUpdatedAt',
+  pinMustChange: 'pinMustChange',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

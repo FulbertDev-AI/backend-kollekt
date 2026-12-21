@@ -35,6 +35,9 @@ export type EpargnantMinAggregateOutputType = {
   address: string | null
   city: string | null
   status: $Enums.SaverStatus | null
+  pinHash: string | null
+  pinUpdatedAt: Date | null
+  pinMustChange: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +53,9 @@ export type EpargnantMaxAggregateOutputType = {
   address: string | null
   city: string | null
   status: $Enums.SaverStatus | null
+  pinHash: string | null
+  pinUpdatedAt: Date | null
+  pinMustChange: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,6 +71,9 @@ export type EpargnantCountAggregateOutputType = {
   address: number
   city: number
   status: number
+  pinHash: number
+  pinUpdatedAt: number
+  pinMustChange: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -82,6 +91,9 @@ export type EpargnantMinAggregateInputType = {
   address?: true
   city?: true
   status?: true
+  pinHash?: true
+  pinUpdatedAt?: true
+  pinMustChange?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -97,6 +109,9 @@ export type EpargnantMaxAggregateInputType = {
   address?: true
   city?: true
   status?: true
+  pinHash?: true
+  pinUpdatedAt?: true
+  pinMustChange?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,6 +127,9 @@ export type EpargnantCountAggregateInputType = {
   address?: true
   city?: true
   status?: true
+  pinHash?: true
+  pinUpdatedAt?: true
+  pinMustChange?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -200,6 +218,9 @@ export type EpargnantGroupByOutputType = {
   address: string | null
   city: string | null
   status: $Enums.SaverStatus
+  pinHash: string | null
+  pinUpdatedAt: Date | null
+  pinMustChange: boolean
   createdAt: Date
   updatedAt: Date
   _count: EpargnantCountAggregateOutputType | null
@@ -236,6 +257,9 @@ export type EpargnantWhereInput = {
   address?: Prisma.StringNullableFilter<"Epargnant"> | string | null
   city?: Prisma.StringNullableFilter<"Epargnant"> | string | null
   status?: Prisma.EnumSaverStatusFilter<"Epargnant"> | $Enums.SaverStatus
+  pinHash?: Prisma.StringNullableFilter<"Epargnant"> | string | null
+  pinUpdatedAt?: Prisma.DateTimeNullableFilter<"Epargnant"> | Date | string | null
+  pinMustChange?: Prisma.BoolFilter<"Epargnant"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Epargnant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Epargnant"> | Date | string
   institution?: Prisma.XOR<Prisma.InstitutionScalarRelationFilter, Prisma.InstitutionWhereInput>
@@ -255,6 +279,9 @@ export type EpargnantOrderByWithRelationInput = {
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  pinHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  pinUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  pinMustChange?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   institution?: Prisma.InstitutionOrderByWithRelationInput
@@ -266,25 +293,28 @@ export type EpargnantOrderByWithRelationInput = {
 export type EpargnantWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   userId?: string
+  clientCode?: string
   institutionId_clientCode?: Prisma.EpargnantInstitutionIdClientCodeCompoundUniqueInput
   AND?: Prisma.EpargnantWhereInput | Prisma.EpargnantWhereInput[]
   OR?: Prisma.EpargnantWhereInput[]
   NOT?: Prisma.EpargnantWhereInput | Prisma.EpargnantWhereInput[]
   institutionId?: Prisma.UuidFilter<"Epargnant"> | string
-  clientCode?: Prisma.StringFilter<"Epargnant"> | string
   firstName?: Prisma.StringFilter<"Epargnant"> | string
   lastName?: Prisma.StringFilter<"Epargnant"> | string
   phone?: Prisma.StringFilter<"Epargnant"> | string
   address?: Prisma.StringNullableFilter<"Epargnant"> | string | null
   city?: Prisma.StringNullableFilter<"Epargnant"> | string | null
   status?: Prisma.EnumSaverStatusFilter<"Epargnant"> | $Enums.SaverStatus
+  pinHash?: Prisma.StringNullableFilter<"Epargnant"> | string | null
+  pinUpdatedAt?: Prisma.DateTimeNullableFilter<"Epargnant"> | Date | string | null
+  pinMustChange?: Prisma.BoolFilter<"Epargnant"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Epargnant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Epargnant"> | Date | string
   institution?: Prisma.XOR<Prisma.InstitutionScalarRelationFilter, Prisma.InstitutionWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   savingsAccounts?: Prisma.CompteEpargneListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
-}, "id" | "userId" | "institutionId_clientCode">
+}, "id" | "userId" | "institutionId_clientCode" | "clientCode">
 
 export type EpargnantOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -297,6 +327,9 @@ export type EpargnantOrderByWithAggregationInput = {
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  pinHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  pinUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  pinMustChange?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EpargnantCountOrderByAggregateInput
@@ -318,6 +351,9 @@ export type EpargnantScalarWhereWithAggregatesInput = {
   address?: Prisma.StringNullableWithAggregatesFilter<"Epargnant"> | string | null
   city?: Prisma.StringNullableWithAggregatesFilter<"Epargnant"> | string | null
   status?: Prisma.EnumSaverStatusWithAggregatesFilter<"Epargnant"> | $Enums.SaverStatus
+  pinHash?: Prisma.StringNullableWithAggregatesFilter<"Epargnant"> | string | null
+  pinUpdatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Epargnant"> | Date | string | null
+  pinMustChange?: Prisma.BoolWithAggregatesFilter<"Epargnant"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Epargnant"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Epargnant"> | Date | string
 }
@@ -331,6 +367,9 @@ export type EpargnantCreateInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   institution: Prisma.InstitutionCreateNestedOneWithoutSaversInput
@@ -350,6 +389,9 @@ export type EpargnantUncheckedCreateInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   savingsAccounts?: Prisma.CompteEpargneUncheckedCreateNestedManyWithoutEpargnantInput
@@ -365,6 +407,9 @@ export type EpargnantUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   institution?: Prisma.InstitutionUpdateOneRequiredWithoutSaversNestedInput
@@ -384,6 +429,9 @@ export type EpargnantUncheckedUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   savingsAccounts?: Prisma.CompteEpargneUncheckedUpdateManyWithoutEpargnantNestedInput
@@ -401,6 +449,9 @@ export type EpargnantCreateManyInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -414,6 +465,9 @@ export type EpargnantUpdateManyMutationInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -429,6 +483,9 @@ export type EpargnantUncheckedUpdateManyInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -464,6 +521,9 @@ export type EpargnantCountOrderByAggregateInput = {
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  pinHash?: Prisma.SortOrder
+  pinUpdatedAt?: Prisma.SortOrder
+  pinMustChange?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -479,6 +539,9 @@ export type EpargnantMaxOrderByAggregateInput = {
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  pinHash?: Prisma.SortOrder
+  pinUpdatedAt?: Prisma.SortOrder
+  pinMustChange?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -494,6 +557,9 @@ export type EpargnantMinOrderByAggregateInput = {
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  pinHash?: Prisma.SortOrder
+  pinUpdatedAt?: Prisma.SortOrder
+  pinMustChange?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -620,6 +686,9 @@ export type EpargnantCreateWithoutUserInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   institution: Prisma.InstitutionCreateNestedOneWithoutSaversInput
@@ -637,6 +706,9 @@ export type EpargnantUncheckedCreateWithoutUserInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   savingsAccounts?: Prisma.CompteEpargneUncheckedCreateNestedManyWithoutEpargnantInput
@@ -668,6 +740,9 @@ export type EpargnantUpdateWithoutUserInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   institution?: Prisma.InstitutionUpdateOneRequiredWithoutSaversNestedInput
@@ -685,6 +760,9 @@ export type EpargnantUncheckedUpdateWithoutUserInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   savingsAccounts?: Prisma.CompteEpargneUncheckedUpdateManyWithoutEpargnantNestedInput
@@ -700,6 +778,9 @@ export type EpargnantCreateWithoutInstitutionInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutSaverProfileInput
@@ -717,6 +798,9 @@ export type EpargnantUncheckedCreateWithoutInstitutionInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   savingsAccounts?: Prisma.CompteEpargneUncheckedCreateNestedManyWithoutEpargnantInput
@@ -763,6 +847,9 @@ export type EpargnantScalarWhereInput = {
   address?: Prisma.StringNullableFilter<"Epargnant"> | string | null
   city?: Prisma.StringNullableFilter<"Epargnant"> | string | null
   status?: Prisma.EnumSaverStatusFilter<"Epargnant"> | $Enums.SaverStatus
+  pinHash?: Prisma.StringNullableFilter<"Epargnant"> | string | null
+  pinUpdatedAt?: Prisma.DateTimeNullableFilter<"Epargnant"> | Date | string | null
+  pinMustChange?: Prisma.BoolFilter<"Epargnant"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Epargnant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Epargnant"> | Date | string
 }
@@ -776,6 +863,9 @@ export type EpargnantCreateWithoutSavingsAccountsInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   institution: Prisma.InstitutionCreateNestedOneWithoutSaversInput
@@ -794,6 +884,9 @@ export type EpargnantUncheckedCreateWithoutSavingsAccountsInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutEpargnantInput
@@ -824,6 +917,9 @@ export type EpargnantUpdateWithoutSavingsAccountsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   institution?: Prisma.InstitutionUpdateOneRequiredWithoutSaversNestedInput
@@ -842,6 +938,9 @@ export type EpargnantUncheckedUpdateWithoutSavingsAccountsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutEpargnantNestedInput
@@ -856,6 +955,9 @@ export type EpargnantCreateWithoutNotificationsInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   institution: Prisma.InstitutionCreateNestedOneWithoutSaversInput
@@ -874,6 +976,9 @@ export type EpargnantUncheckedCreateWithoutNotificationsInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   savingsAccounts?: Prisma.CompteEpargneUncheckedCreateNestedManyWithoutEpargnantInput
@@ -904,6 +1009,9 @@ export type EpargnantUpdateWithoutNotificationsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   institution?: Prisma.InstitutionUpdateOneRequiredWithoutSaversNestedInput
@@ -922,6 +1030,9 @@ export type EpargnantUncheckedUpdateWithoutNotificationsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   savingsAccounts?: Prisma.CompteEpargneUncheckedUpdateManyWithoutEpargnantNestedInput
@@ -937,6 +1048,9 @@ export type EpargnantCreateManyInstitutionInput = {
   address?: string | null
   city?: string | null
   status?: $Enums.SaverStatus
+  pinHash?: string | null
+  pinUpdatedAt?: Date | string | null
+  pinMustChange?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -950,6 +1064,9 @@ export type EpargnantUpdateWithoutInstitutionInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutSaverProfileNestedInput
@@ -967,6 +1084,9 @@ export type EpargnantUncheckedUpdateWithoutInstitutionInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   savingsAccounts?: Prisma.CompteEpargneUncheckedUpdateManyWithoutEpargnantNestedInput
@@ -983,6 +1103,9 @@ export type EpargnantUncheckedUpdateManyWithoutInstitutionInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSaverStatusFieldUpdateOperationsInput | $Enums.SaverStatus
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pinMustChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1038,6 +1161,9 @@ export type EpargnantSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   address?: boolean
   city?: boolean
   status?: boolean
+  pinHash?: boolean
+  pinUpdatedAt?: boolean
+  pinMustChange?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   institution?: boolean | Prisma.InstitutionDefaultArgs<ExtArgs>
@@ -1058,6 +1184,9 @@ export type EpargnantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   address?: boolean
   city?: boolean
   status?: boolean
+  pinHash?: boolean
+  pinUpdatedAt?: boolean
+  pinMustChange?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   institution?: boolean | Prisma.InstitutionDefaultArgs<ExtArgs>
@@ -1075,6 +1204,9 @@ export type EpargnantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   address?: boolean
   city?: boolean
   status?: boolean
+  pinHash?: boolean
+  pinUpdatedAt?: boolean
+  pinMustChange?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   institution?: boolean | Prisma.InstitutionDefaultArgs<ExtArgs>
@@ -1092,11 +1224,14 @@ export type EpargnantSelectScalar = {
   address?: boolean
   city?: boolean
   status?: boolean
+  pinHash?: boolean
+  pinUpdatedAt?: boolean
+  pinMustChange?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EpargnantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "institutionId" | "userId" | "clientCode" | "firstName" | "lastName" | "phone" | "address" | "city" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["epargnant"]>
+export type EpargnantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "institutionId" | "userId" | "clientCode" | "firstName" | "lastName" | "phone" | "address" | "city" | "status" | "pinHash" | "pinUpdatedAt" | "pinMustChange" | "createdAt" | "updatedAt", ExtArgs["result"]["epargnant"]>
 export type EpargnantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   institution?: boolean | Prisma.InstitutionDefaultArgs<ExtArgs>
   user?: boolean | Prisma.Epargnant$userArgs<ExtArgs>
@@ -1132,6 +1267,9 @@ export type $EpargnantPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     address: string | null
     city: string | null
     status: $Enums.SaverStatus
+    pinHash: string | null
+    pinUpdatedAt: Date | null
+    pinMustChange: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["epargnant"]>
@@ -1571,6 +1709,9 @@ export interface EpargnantFieldRefs {
   readonly address: Prisma.FieldRef<"Epargnant", 'String'>
   readonly city: Prisma.FieldRef<"Epargnant", 'String'>
   readonly status: Prisma.FieldRef<"Epargnant", 'SaverStatus'>
+  readonly pinHash: Prisma.FieldRef<"Epargnant", 'String'>
+  readonly pinUpdatedAt: Prisma.FieldRef<"Epargnant", 'DateTime'>
+  readonly pinMustChange: Prisma.FieldRef<"Epargnant", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Epargnant", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Epargnant", 'DateTime'>
 }

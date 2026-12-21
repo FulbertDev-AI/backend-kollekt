@@ -427,10 +427,6 @@ export type AuthenticationAttemptUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.AuthenticationAttemptScalarWhereInput | Prisma.AuthenticationAttemptScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type AuthenticationAttemptCreateNestedManyWithoutInstitutionInput = {
   create?: Prisma.XOR<Prisma.AuthenticationAttemptCreateWithoutInstitutionInput, Prisma.AuthenticationAttemptUncheckedCreateWithoutInstitutionInput> | Prisma.AuthenticationAttemptCreateWithoutInstitutionInput[] | Prisma.AuthenticationAttemptUncheckedCreateWithoutInstitutionInput[]
   connectOrCreate?: Prisma.AuthenticationAttemptCreateOrConnectWithoutInstitutionInput | Prisma.AuthenticationAttemptCreateOrConnectWithoutInstitutionInput[]

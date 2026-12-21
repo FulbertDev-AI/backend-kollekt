@@ -17,6 +17,7 @@ import { depositAgentRouter } from "./routes/depositRoutes.js";
 import { withdrawalAgentRouter } from "./routes/withdrawalRoutes.js";
 import { dailyCloseAgentRouter } from "./routes/dailyCloseRoutes.js";
 import { operationsAgentRouter } from "./routes/operationsRoutes.js";
+import { saverEspaceRouter } from "./routes/saverEspaceRoutes.js";
 
 export const app = express();
 
@@ -72,4 +73,5 @@ app.use("/api/collecte/depots", depositAgentRouter);
 app.use("/api/collecte/retraits", withdrawalAgentRouter);
 app.use("/api/collecte/cloture-journaliere", dailyCloseAgentRouter);
 app.use("/api/collecte/operations", operationsAgentRouter);
+app.use("/api/espace", saverEspaceRouter);
 app.use(errorHandler);

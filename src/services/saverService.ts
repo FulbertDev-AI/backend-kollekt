@@ -1,5 +1,11 @@
+import { randomUUID } from "node:crypto";
 import { prisma } from "../config/prisma.js";
+import { Prisma } from "../generated/prisma/client.js";
 import { ApiError } from "../middlewares/errorHandler.js";
+import {
+  generateTemporaryPassword,
+  hashPassword,
+} from "./saverAccessService.js";
 
 export type SaverInput = {
   firstName: string;
@@ -7,7 +13,6 @@ export type SaverInput = {
   phone: string;
   address?: string;
   city?: string;
-  clientCode?: string;
 };
 
 export function normalizeSaverInput(body: unknown): SaverInput | null {
@@ -22,26 +27,34 @@ export function normalizeSaverInput(body: unknown): SaverInput | null {
   const city = typeof value.city === "string" && value.city.trim()
     ? value.city.trim()
     : undefined;
-  const clientCode = typeof value.clientCode === "string" && value.clientCode.trim()
-    ? value.clientCode.trim().toUpperCase()
-    : undefined;
 
   if (firstName.length < 2 || lastName.length < 2 || phone.length < 6) return null;
-  if (clientCode && (!/^[A-Z0-9_-]+$/.test(clientCode) || clientCode.length > 30)) return null;
 
-  return { firstName, lastName, phone, address, city, clientCode };
+  return { firstName, lastName, phone, address, city };
 }
 
-async function generateClientCode(institutionId: string) {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    const count = await prisma.epargnant.count({ where: { institutionId } });
-    const code = `EP-${String(count + attempt + 1).padStart(6, "0")}`;
-    const exists = await prisma.epargnant.findFirst({
-      where: { institutionId, clientCode: code },
-    });
-    if (!exists) return code;
-  }
-  throw new ApiError(409, "Impossible de generer une reference client unique.");
+export function nextClientCodeFromLast(lastClientCode: string | null | undefined): string {
+  const match = lastClientCode ? /^EPG-(\d+)$/.exec(lastClientCode) : null;
+  const lastNumber = match ? Number(match[1]) : 0;
+  const next = Number.isSafeInteger(lastNumber) ? lastNumber + 1 : 1;
+  return `EPG-${String(next).padStart(6, "0")}`;
+}
+
+async function nextClientCode(tx: Prisma.TransactionClient): Promise<string> {
+  const last = await tx.epargnant.findFirst({
+    where: { clientCode: { startsWith: "EPG-" } },
+    orderBy: { clientCode: "desc" },
+    select: { clientCode: true },
+  });
+  return nextClientCodeFromLast(last?.clientCode);
+}
+
+function isClientCodeConflict(error: unknown): boolean {
+  if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== "P2002") return false;
+  const target = error.meta?.target;
+  return Array.isArray(target)
+    ? target.includes("clientCode")
+    : typeof target === "string" && target.includes("clientCode");
 }
 
 function whereSearch(institutionId: string | undefined, term?: string, status?: string) {
@@ -126,65 +139,146 @@ export async function getSaverDetail(saverId: string, institutionId?: string) {
   return saver;
 }
 
+export type CreatedSaver = {
+  saver: {
+    id: string;
+    clientCode: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+    address: string | null;
+    city: string | null;
+    status: "ACTIVE" | "INACTIVE" | "BLOCKED";
+    createdAt: Date;
+  };
+  credentials: {
+    clientCode: string;
+    temporaryPassword: string;
+    institutionName: string;
+    institutionSlug: string;
+    displayName: string;
+  };
+};
+
 export async function createSaver(
   institutionId: string,
   input: SaverInput,
   actorUserId?: string,
-) {
-  return prisma.$transaction(async (tx) => {
-    const institution = await tx.institution.findUnique({
-      where: { id: institutionId },
-      select: { status: true },
-    });
-    if (!institution) throw new ApiError(404, "Institution introuvable.");
-    if (institution.status === "SUSPENDED") {
-      throw new ApiError(403, "Cette institution est suspendue.");
+): Promise<CreatedSaver> {
+  if (!input.city || input.city.trim().length < 2) {
+    throw new ApiError(400, "La ville est obligatoire.");
+  }
+
+  const temporaryPassword = generateTemporaryPassword();
+  const passwordHash = await hashPassword(temporaryPassword);
+
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    try {
+      return await prisma.$transaction(async (tx) => {
+        const institution = await tx.institution.findUnique({
+          where: { id: institutionId },
+          select: { name: true, slug: true, status: true },
+        });
+        if (!institution) throw new ApiError(404, "Institution introuvable.");
+        if (institution.status === "SUSPENDED") {
+          throw new ApiError(403, "Cette institution est suspendue.");
+        }
+        if (institution.status !== "ACTIVE") {
+          throw new ApiError(403, "Cette institution n'est pas active.");
+        }
+
+        const phoneOwner = await tx.epargnant.findFirst({
+          where: { institutionId, phone: input.phone },
+        });
+        if (phoneOwner) {
+          throw new ApiError(409, "Ce numero de telephone est deja utilise par un epargnant.");
+        }
+
+        const clientCode = await nextClientCode(tx);
+
+        const role = await tx.role.upsert({
+          where: { institutionId_code: { institutionId, code: "EPARGNANT" } },
+          update: {},
+          create: {
+            institutionId,
+            code: "EPARGNANT",
+            name: "Epargnant",
+            description: "Acces de consultation de l'espace epargnant",
+          },
+          select: { id: true },
+        });
+
+        const user = await tx.user.create({
+          data: {
+            email: `saver.${randomUUID()}@epargnants.kollekt.invalid`,
+            passwordHash,
+            firstName: input.firstName,
+            lastName: input.lastName,
+            phone: input.phone,
+            status: "ACTIVE",
+            mustChangePassword: true,
+          },
+          select: { id: true },
+        });
+
+        const saver = await tx.epargnant.create({
+          data: {
+            institutionId,
+            userId: user.id,
+            clientCode,
+            firstName: input.firstName,
+            lastName: input.lastName,
+            phone: input.phone,
+            address: input.address,
+            city: input.city,
+            status: "ACTIVE",
+          },
+          select: {
+            id: true,
+            clientCode: true,
+            firstName: true,
+            lastName: true,
+            phone: true,
+            address: true,
+            city: true,
+            status: true,
+            createdAt: true,
+          },
+        });
+
+        await tx.institutionUser.create({
+          data: { userId: user.id, institutionId, roleId: role.id },
+        });
+
+        await tx.journalAudit.create({
+          data: {
+            institutionId,
+            userId: actorUserId,
+            action: "SAVER_CREATED",
+            entity: "Epargnant",
+            entityId: saver.id,
+            details: { clientCode: saver.clientCode, phone: saver.phone, saverUserId: user.id },
+          },
+        });
+
+        return {
+          saver,
+          credentials: {
+            clientCode,
+            temporaryPassword,
+            institutionName: institution.name,
+            institutionSlug: institution.slug,
+            displayName: `${input.firstName} ${input.lastName}`,
+          },
+        };
+      });
+    } catch (error) {
+      if (isClientCodeConflict(error) && attempt < 4) continue;
+      throw error;
     }
-    if (institution.status !== "ACTIVE") {
-      throw new ApiError(403, "Cette institution n'est pas active.");
-    }
+  }
 
-    const phoneOwner = await tx.epargnant.findFirst({
-      where: { institutionId, phone: input.phone },
-    });
-    if (phoneOwner) {
-      throw new ApiError(409, "Ce numero de telephone est deja utilise par un epargnant.");
-    }
-
-    const clientCode = input.clientCode ?? await generateClientCode(institutionId);
-    const codeOwner = await tx.epargnant.findFirst({
-      where: { institutionId, clientCode },
-    });
-    if (codeOwner) {
-      throw new ApiError(409, "Cette reference client existe deja dans cette institution.");
-    }
-
-    const saver = await tx.epargnant.create({
-      data: {
-        institutionId,
-        clientCode,
-        firstName: input.firstName,
-        lastName: input.lastName,
-        phone: input.phone,
-        address: input.address,
-        city: input.city,
-        status: "ACTIVE",
-      },
-    });
-
-    await tx.journalAudit.create({
-      data: {
-        institutionId,
-        userId: actorUserId,
-        action: "SAVER_CREATED",
-        entity: "Epargnant",
-        entityId: saver.id,
-        details: { clientCode: saver.clientCode, phone: saver.phone },
-      },
-    });
-
-    return saver;
-  });
+  throw new ApiError(409, "Impossible de generer une reference client unique.");
 }
 
 export async function updateSaver(
@@ -210,19 +304,6 @@ export async function updateSaver(
       throw new ApiError(409, "Ce numero de telephone est deja utilise par un autre epargnant.");
     }
 
-    if (input.clientCode && input.clientCode !== existing.clientCode) {
-      const codeOwner = await tx.epargnant.findFirst({
-        where: {
-          institutionId,
-          clientCode: input.clientCode,
-          id: { not: saverId },
-        },
-      });
-      if (codeOwner) {
-        throw new ApiError(409, "Cette reference client existe deja dans cette institution.");
-      }
-    }
-
     const updated = await tx.epargnant.update({
       where: { id: saverId },
       data: {
@@ -230,8 +311,7 @@ export async function updateSaver(
         lastName: input.lastName,
         phone: input.phone,
         address: input.address,
-        city: input.city,
-        ...(input.clientCode ? { clientCode: input.clientCode } : {}),
+        ...(input.city ? { city: input.city } : {}),
       },
     });
 
