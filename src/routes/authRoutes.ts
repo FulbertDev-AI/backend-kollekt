@@ -32,7 +32,7 @@ authRouter.post("/login", async (request: Request, response: Response) => {
   response.cookie(SESSION_COOKIE_NAME, result.token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     maxAge: SESSION_MAX_AGE_SECONDS * 1000,
     path: "/",
   });
